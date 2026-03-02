@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT German Pro - Learn German for IT Professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-grid">
+    <!-- Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-primary)]/80 backdrop-blur-xl border-b border-[var(--border)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--accent-green)] to-[var(--accent-cyan)] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-[var(--bg-primary)]" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl">IT German Pro</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <button class="nav-link active" data-nav="home">Home</button>
+                    <button class="nav-link" data-nav="vocabulary">Vocabulary</button>
+                    <button class="nav-link" data-nav="reading">Reading</button>
+                    <button class="nav-link" data-nav="practice">Practice</button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-2 text-sm">
+                        <span class="text-[var(--text-secondary)]">Progress:</span>
+                        <div class="w-24 progress-bar">
+                            <div class="progress-fill" id="globalProgress" style="width: 0%"></div>
+                        </div>
+                        <span class="text-[var(--accent-green)] font-mono" id="progressPercent">0%</span>
+                    </div>
+                    <button class="btn-primary text-sm" onclick="resetProgress()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-20">
+        <!-- Home Section -->
+        <section id="home" class="tab-content active">
+            <!-- Hero -->
+            <div class="min-h-[80vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="reveal">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg-card)] border border-[var(--border)] mb-6">
+                            <span class="w-2 h-2 rounded-full bg-[var(--accent-green)] animate-pulse"></span>
+                            <span class="text-sm text-[var(--text-secondary)]">Learn German for IT Professionals</span>
+                        </div>
+                    </div>
+
+                    <h1 class="reveal text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight mb-6">
+                        Master German for
+                        <span
+                            class="block bg-gradient-to-r from-[var(--accent-green)] to-[var(--accent-cyan)] bg-clip-text text-transparent">
+                            Network, Cloud & DevOps
+                        </span>
+                    </h1>
+
+                    <p class="reveal text-lg sm:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-8">
+                        Specialized vocabulary and professional reading materials for IT professionals transitioning to
+                        German-speaking workplaces.
+                    </p>
+
+                    <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="btn-primary text-lg" onclick="switchTab('vocabulary')">
+                            Start Learning
+                        </button>
+                        <button class="btn-secondary text-lg" onclick="switchTab('reading')">
+                            Browse Readings
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+                        <div class="text-center">
+                            <div class="stat-number" id="statVocab">0</div>
+                            <div class="text-[var(--text-secondary)]">Vocabulary</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number" id="statReadings">0</div>
+                            <div class="text-[var(--text-secondary)]">Readings</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number">4</div>
+                            <div class="text-[var(--text-secondary)]">Categories</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number">B2+</div>
+                            <div class="text-[var(--text-secondary)]">Level</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="reveal card p-6">
+                        <div class="w-12 h-12 rounded-lg bg-[var(--glow-green)] flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent-green)]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">IT-Specific Vocabulary</h3>
+                        <p class="text-[var(--text-secondary)]">Learn german terms for networking, systems, cloud, and
+                            DevOps with context-aware examples.</p>
+                    </div>
+
+                    <div class="reveal card p-6" style="transition-delay: 0.1s">
+                        <div class="w-12 h-12 rounded-lg bg-[var(--glow-cyan)] flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent-cyan)]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Professional Readings</h3>
+                        <p class="text-[var(--text-secondary)]">Real-world scenarios and technical documentation in
+                            German with translations and annotations.</p>
+                    </div>
+
+                    <div class="reveal card p-6" style="transition-delay: 0.2s">
+                        <div
+                            class="w-12 h-12 rounded-lg bg-[rgba(255,107,53,0.15)] flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent-orange)]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Track Progress</h3>
+                        <p class="text-[var(--text-secondary)]">Monitor your learning journey with detailed statistics
+                            and spaced repetition hints.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vocabulary Section -->
+        <section id="vocabulary" class="tab-content">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Header -->
+                <div class="reveal mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Vocabulary Training</h2>
+                    <p class="text-[var(--text-secondary)]">Click cards to reveal translations. Master IT terminology in
+                        German.</p>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="reveal flex flex-wrap gap-3 mb-8">
+                    <button class="category-pill active" data-category="all">All Categories</button>
+                    <button class="category-pill" data-category="network">Network</button>
+                    <button class="category-pill" data-category="system">System</button>
+                    <button class="category-pill" data-category="cloud">Cloud</button>
+                    <button class="category-pill" data-category="devops">DevOps</button>
+                </div>
+
+                <!-- Search -->
+                <div class="reveal mb-8">
+                    <div class="relative max-w-md">
+                        <input type="text" id="vocabSearch" placeholder="Search vocabulary..."
+                            class="w-full bg-[var(--bg-card)] border border-[var(--border)] rounded-lg px-4 py-3 pl-10 focus:outline-none focus:border-[var(--accent-green)] transition-colors">
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--text-muted)]"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Vocabulary Grid -->
+                <div id="vocabGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <!-- Cards will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading Section -->
+        <section id="reading" class="tab-content">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Header -->
+                <div class="reveal mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Professional Reading Materials</h2>
+                    <p class="text-[var(--text-secondary)]">Technical texts with interactive vocabulary highlights.
+                        Click highlighted words for translations.</p>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="reveal flex flex-wrap gap-3 mb-8">
+                    <button class="category-pill active" data-reading-category="all">All Topics</button>
+                    <button class="category-pill" data-reading-category="network">Network</button>
+                    <button class="category-pill" data-reading-category="system">System</button>
+                    <button class="category-pill" data-reading-category="cloud">Cloud</button>
+                    <button class="category-pill" data-reading-category="devops">DevOps</button>
+                </div>
+
+                <!-- Reading List -->
+                <div id="readingList" class="space-y-6">
+                    <!-- Readings will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice" class="tab-content">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Header -->
+                <div class="reveal mb-8 text-center">
+                    <h2 class="text-3xl font-bold mb-2">Practice Mode</h2>
+                    <p class="text-[var(--text-secondary)]">Test your knowledge with interactive quizzes</p>
+                </div>
+
+                <!-- Quiz Container -->
+                <div id="quizContainer" class="reveal">
+                    <div class="card p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-[var(--text-secondary)]">Question <span id="currentQuestion">1</span> of
+                                <span id="totalQuestions">10</span></span>
+                            <span class="text-[var(--accent-green)] font-mono">Score: <span id="score">0</span></span>
+                        </div>
+
+                        <div class="progress-bar mb-8">
+                            <div class="progress-fill" id="quizProgress" style="width: 10%"></div>
+                        </div>
+
+                        <div id="questionArea" class="mb-8">
+                            <h3 class="text-xl font-semibold mb-6" id="questionText">Loading question...</h3>
+                            <div id="answersContainer" class="space-y-3">
+                                <!-- Answers will be injected here -->
+                            </div>
+                        </div>
+
+                        <div id="feedbackArea" class="hidden mb-6 p-4 rounded-lg">
+                            <p id="feedbackText"></p>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button class="btn-secondary" onclick="skipQuestion()">Skip</button>
+                            <button class="btn-primary" onclick="nextQuestion()" id="nextBtn"
+                                style="display: none;">Next Question</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Complete -->
+                <div id="quizComplete" class="hidden">
+                    <div class="card p-8 text-center">
+                        <div
+                            class="w-20 h-20 rounded-full bg-[var(--glow-green)] flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-[var(--accent-green)]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Quiz Complete!</h3>
+                        <p class="text-[var(--text-secondary)] mb-6">You scored <span id="finalScore"
+                                class="text-[var(--accent-green)] font-bold">0</span> out of <span
+                                id="finalTotal">10</span></p>
+                        <button class="btn-primary" onclick="startQuiz()">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Reading Modal -->
+    <div class="modal-overlay" id="readingModal">
+        <div class="modal-content">
+            <div class="p-6 border-b border-[var(--border)] flex items-center justify-between">
+                <h3 class="text-xl font-bold" id="modalTitle">Reading Title</h3>
+                <button onclick="closeModal()" class="p-2 hover:bg-[var(--bg-elevated)] rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6">
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
