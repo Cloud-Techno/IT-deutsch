@@ -7,6 +7,14 @@ import { cloudVocab1 } from './vocab-cloud-1.js';
 import { cloudVocab2 } from './vocab-cloud-2.js';
 import { devopsVocab1 } from './vocab-devops-1.js';
 import { devopsVocab2 } from './vocab-devops-2.js';
+import { networkReadings1 } from './readings-network-1.js';
+import { networkReadings2 } from './readings-network-2.js';
+import { systemReadings1 } from './readings-system-1.js';
+import { systemReadings2 } from './readings-system-2.js';
+import { cloudReadings1 } from './readings-cloud-1.js';
+import { cloudReadings2 } from './readings-cloud-2.js';
+import { devopsReadings1 } from './readings-devops-1.js';
+import { devopsReadings2 } from './readings-devops-2.js';
 
 export const data = {
     vocabulary: [
@@ -151,6 +159,14 @@ Infrastructure as Code revolutionizes infrastructure management. Configuration f
 Monitoring and logging are essential for operations. Modern observability platforms combine metrics, logs, and traces to provide a comprehensive picture of system health. During incidents, this data enables rapid root cause analysis.
 
 The culture of continuous improvement forms the foundation of successful DevOps teams. Regular retrospectives and open communication promote learning from mistakes and continuous optimization of processes.`
-        }
+        },
+        ...networkReadings1,
+        ...networkReadings2,
+        ...systemReadings1,
+        ...systemReadings2,
+        ...cloudReadings1,
+        ...cloudReadings2,
+        ...devopsReadings1,
+        ...devopsReadings2
     ]
 };
