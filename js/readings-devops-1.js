@@ -154,26 +154,26 @@ Das bedeutet: Der Pod benötigt mehr Arbeitsspeicher (RAM), als auf irgendeinem 
 
 Markus prüft die Resource Requests im Deployment-YAML. Er sieht:
 
-```yaml
+\`\`\`yaml
 resources:
             requests:
         memory: "8Gi"
   limits:
             memory: "16Gi"
-```
+\`\`\`
 
 Der Pod fordert 8 GB RAM. Aber die 3 Nodes haben zusammen noch 12 GB frei – zersplittert auf mehrere Nodes mit je 4 GB frei. Kein einzelner Node hat 8 GB frei.
 
 Markus prüft, ob die 8 GB korrekt sind. Er analysiert den tatsächlichen Speicherverbrauch der Vorgängerversion: Diese verwendete durchschnittlich 512 MB, maximal 1,2 GB. Jemand hat die Resource Requests viel zu hoch gesetzt.
 
 Er ändert die Werte auf:
-```yaml
+\`\`\`yaml
 resources:
             requests:
         memory: "512Mi"
   limits:
             memory: "2Gi"
-```
+\`\`\`
 
 Nach dem Update kann Kubernetes den Pod sofort platzieren. Er startet in 30 Sekunden.
 
@@ -206,7 +206,7 @@ Markus erklärt ihr das Problem: „Ein Merge-Konflikt tritt auf, wenn zwei vers
 
 Er öffnet die Datei helpers.js in einem Code-Editor. Er sieht den typischen Konfliktmarker:
 
-```
+\`\`\`
 <<<<<<< HEAD
 function formatDate(date) {
         return date.toLocaleDateString('de-DE');
@@ -216,7 +216,7 @@ function formatDate(date) {
   return new Intl.DateTimeFormat('de-DE', {dateStyle: 'long'}).format(date);
 }
 >>>>>>> feature/improved-formatting
-        ```
+        \`\`\`
 
 Markus erklärt: „Der Teil zwischen <<<<<<< HEAD und ======= ist die Version aus dem main-Branch. Der Teil zwischen ======= und >>>>>>> ist deine Version aus dem Feature-Branch."
 
@@ -227,7 +227,7 @@ Sie entscheiden sich für Frau Kleins Version und entfernen alle Konfliktmarker.
 Markus empfiehlt als Praxis: „Mergen Sie regelmäßig den main-Branch in Ihren Feature-Branch. So bleiben die Unterschiede klein und Konflikte seltener."
 
 Lösung: Merge-Konflikt in helpers.js manuell aufgelöst. Feature-Branch-Version akzeptiert. Empfehlung: Regelmäßig main in Feature-Branch mergen.`,
-    englishTranslation: `Ms. Klein's feature branch merge failed with a conflict in helpers.js. Two developers had modified the same function differently — Git can't automatically decide which version is correct and needs human resolution.
+        englishTranslation: `Ms. Klein's feature branch merge failed with a conflict in helpers.js. Two developers had modified the same function differently — Git can't automatically decide which version is correct and needs human resolution.
 
 Markus explained the conflict markers (<<<<<<< HEAD = main branch version, >>>>>>> feature = her version). Together they reviewed both versions and chose the feature-branch implementation (more detailed date formatting), removing all conflict markers and committing.
 
@@ -235,21 +235,21 @@ Recommendation: Regularly merge the main branch into feature branches to minimiz
 
 Solution: Conflict manually resolved by reviewing and selecting the correct version.`
     },
-{
-    id: 100,
+    {
+        id: 100,
         title: "DevOps Problem 6: Unit Tests Failing",
-            category: "devops",
-                germanTitle: "DevOps-Problem 6: Unit-Tests schlagen fehl vor dem Merge",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "der Unit-Test", english: "unit test" },
-                                { german: "fehlschlagen", english: "to fail" },
-                                { german: "der Testfall", english: "test case" },
-                                { german: "debuggen", english: "to debug" },
-                                { german: "der Code-Coverage", english: "code coverage" }
-                            ],
-                                germanText: `Herr Fischer möchte seinen Code in den Haupt-Branch mergen. Aber das GitHub-Repository blockiert den Merge. Eine Schutzregel sagt: „Merge nicht erlaubt: 12 Unit-Tests schlagen fehl."
+        category: "devops",
+        germanTitle: "DevOps-Problem 6: Unit-Tests schlagen fehl vor dem Merge",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "der Unit-Test", english: "unit test" },
+            { german: "fehlschlagen", english: "to fail" },
+            { german: "der Testfall", english: "test case" },
+            { german: "debuggen", english: "to debug" },
+            { german: "der Code-Coverage", english: "code coverage" }
+        ],
+        germanText: `Herr Fischer möchte seinen Code in den Haupt-Branch mergen. Aber das GitHub-Repository blockiert den Merge. Eine Schutzregel sagt: „Merge nicht erlaubt: 12 Unit-Tests schlagen fehl."
 
 Herr Fischer ist verwirrt. „Mein Code funktioniert. Ich habe es selbst getestet."
 
@@ -257,34 +257,34 @@ Markus erklärt: „Unit-Tests prüfen Code automatisch. Wenn Sie Code ändern, 
 
 Sie schauen sich die fehlgeschlagenen Tests an. Zum Beispiel:
 
-```
+\`\`\`
 FAIL src / utils / calculator.test.js
   ✗ should calculate correct tax for European customers
     Expected: 19.00
     Received: 0.00
-        ```
+        \`\`\`
 
-Markus analysiert den Fehler. Herr Fischer hat die `calculateTax`-Funktion geändert, um eine neue Funktion hinzuzufügen. Dabei hat er versehentlich eine bestehende Bedingung entfernt.
+Markus analysiert den Fehler. Herr Fischer hat die \`calculateTax\`-Funktion geändert, um eine neue Funktion hinzuzufügen. Dabei hat er versehentlich eine bestehende Bedingung entfernt.
 
 Er öffnet den Code:
 
-```javascript
+\`\`\`javascript
     // Alte Version
     function calculateTax(amount, country) {
         if (country === 'DE') return amount * 0.19;
         if (country === 'FR') return amount * 0.20;
         return 0;
     }
-    ```
+    \`\`\`
 
 In der neuen Version hat er die gesamte alte Logik in ein Objekt umgeschrieben, aber die Rückgabe vergessen:
-```javascript
+\`\`\`javascript
     function calculateTax(amount, country) {
         const rates = { DE: 0.19, FR: 0.20 };
         // FEHLER: Return fehlt!
         amount * rates[country];
     }
-    ```
+    \`\`\`
 
 Markus zeigt ihm den Fehler. Herr Fischer korrigiert ihn und pushte den Fix. Alle 12 Tests werden grün. Der Merge wird freigegeben.
 
@@ -296,22 +296,22 @@ Test failure: "Expected: 19.00, Received: 0.00" clearly showed the function wasn
 "When you change code, you might break other parts you didn't directly modify — that's why automated tests exist," Markus explained.
 
 Solution: Missing return statement. Fixed and all tests passed; merge approved.`
-},
-{
-    id: 101,
+    },
+    {
+        id: 101,
         title: "DevOps Problem 7: Production Deployment Needs Rollback",
-            category: "devops",
-                germanTitle: "DevOps-Problem 7: Produktions-Deployment fehlerhaft – Rollback nötig",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "das Rollback", english: "rollback" },
-                                { german: "das Deployment", english: "deployment" },
-                                { german: "die Fehlerrate", english: "error rate" },
-                                { german: "überwachen", english: "to monitor" },
-                                { german: "rückgängig machen", english: "to undo / reverse" }
-                            ],
-                                germanText: `Freitagnachmittag, 16:30 Uhr. Das Team hat gerade eine neue Version der Webanwendung deployed. Die Monitoring-Dashboards zeigen alarmierende Zahlen: Die Fehlerrate ist von 0,1% auf 23% gestiegen! Ein Viertel aller Benutzeranfragen schlägt fehl.
+        category: "devops",
+        germanTitle: "DevOps-Problem 7: Produktions-Deployment fehlerhaft – Rollback nötig",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "das Rollback", english: "rollback" },
+            { german: "das Deployment", english: "deployment" },
+            { german: "die Fehlerrate", english: "error rate" },
+            { german: "überwachen", english: "to monitor" },
+            { german: "rückgängig machen", english: "to undo / reverse" }
+        ],
+        germanText: `Freitagnachmittag, 16:30 Uhr. Das Team hat gerade eine neue Version der Webanwendung deployed. Die Monitoring-Dashboards zeigen alarmierende Zahlen: Die Fehlerrate ist von 0,1% auf 23% gestiegen! Ein Viertel aller Benutzeranfragen schlägt fehl.
 
 Markus schaut sofort auf die Logs der neuen Version. Er sieht tausende Fehler: „TypeError: Cannot read properties of undefined (reading 'userId')."
 
@@ -328,27 +328,27 @@ Das Team analysiert den Fehler in Ruhe. Das Entwicklungsteam implementiert die f
 Markus erklärt: „Monitoring ist entscheidend. Wir haben den Fehler in unter 5 Minuten nach dem Deployment erkannt. Ohne Monitoring hätten wir es vielleicht erst nach Stunden oder nach Kundenbeschwerden gemerkt."
 
 Lösung: Neue Version hatte Fehler bei nicht-eingeloggten Benutzern. Rollback in 90 Sekunden. Fehrerrate von 23% auf 0,1% sofort. Fehler analysiert und korrigiert für das nächste Deployment.`,
-                                    englishTranslation: `15 minutes after a production deployment, error rates spiked from 0.1% to 23%. Logs showed "TypeError: Cannot read properties of undefined (reading 'userId')" — the new version added a security check but didn't handle the "no logged-in user" case, which wasn't caught in testing (testers were always logged in).
+        englishTranslation: `15 minutes after a production deployment, error rates spiked from 0.1% to 23%. Logs showed "TypeError: Cannot read properties of undefined (reading 'userId')" — the new version added a security check but didn't handle the "no logged-in user" case, which wasn't caught in testing (testers were always logged in).
 
 Markus ran: "kubectl rollout undo deployment/webapp." 90 seconds later, error rate returned to 0.1%. The team fixed the bug and added a test covering the unauthenticated case, deploying the corrected version on Monday.
 
 Solution: Active monitoring detected the 23% error rate within 5 minutes. Rollback resolved it in 90 seconds.`
-},
-{
-    id: 102,
+    },
+    {
+        id: 102,
         title: "DevOps Problem 8: Missing Environment Variables in Production",
-            category: "devops",
-                germanTitle: "DevOps-Problem 8: Umgebungsvariablen fehlen in Production",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "die Umgebungsvariable", english: "environment variable" },
-                                { german: "die Umgebung", english: "environment (staging/production)" },
-                                { german: "fehlen", english: "to be missing" },
-                                { german: "konfigurieren", english: "to configure" },
-                                { german: "das Staging", english: "staging environment" }
-                            ],
-                                germanText: `Die Webanwendung funktioniert einwandfrei auf dem Staging-Server. Aber in der Produktionsumgebung schlägt ein Feature fehl: Die Zahlungsverarbeitung funktioniert nicht. Benutzer können keine Käufe abschließen.
+        category: "devops",
+        germanTitle: "DevOps-Problem 8: Umgebungsvariablen fehlen in Production",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "die Umgebungsvariable", english: "environment variable" },
+            { german: "die Umgebung", english: "environment (staging/production)" },
+            { german: "fehlen", english: "to be missing" },
+            { german: "konfigurieren", english: "to configure" },
+            { german: "das Staging", english: "staging environment" }
+        ],
+        germanText: `Die Webanwendung funktioniert einwandfrei auf dem Staging-Server. Aber in der Produktionsumgebung schlägt ein Feature fehl: Die Zahlungsverarbeitung funktioniert nicht. Benutzer können keine Käufe abschließen.
 
 Herr Vogel aus dem Entwicklungsteam kommt zu Markus: „Im Staging funktioniert alles. In Production nicht."
 
@@ -370,37 +370,37 @@ Die Zahlungsverarbeitung funktioniert sofort.
 Als Langzeitlösung erstellt Markus eine Konfigurationscheckliste: Alle erforderlichen Umgebungsvariablen sind dokumentiert. Vor jedem neuen Deployment in eine Umgebung wird die Checkliste geprüft.
 
 Lösung: Fehlende Umgebungsvariable STRIPE_API_KEY in Production. Als Kubernetes Secret hinzugefügt. Zahlungsverarbeitung sofort funktionsfähig. Konfigurationscheckliste erstellt.`,
-                                    englishTranslation: `Payment processing worked in staging but failed in production: "Stripe API key not found. Please set the STRIPE_API_KEY environment variable." The variable was configured in staging but forgotten when the production environment was set up.
+        englishTranslation: `Payment processing worked in staging but failed in production: "Stripe API key not found. Please set the STRIPE_API_KEY environment variable." The variable was configured in staging but forgotten when the production environment was set up.
 
 Markus added the secret as a Kubernetes Secret (not plaintext): "kubectl create secret generic payment-secrets --from-literal=STRIPE_API_KEY=sk_live_xxxx" and referenced it in the deployment config. After pod restart, payments worked immediately.
 
 Long-term fix: Created a configuration checklist documenting all required environment variables for each environment.
 
 Solution: Missing Stripe API key in production. Added as Kubernetes Secret; configuration checklist prevents future omissions.`
-},
-{
-    id: 103,
+    },
+    {
+        id: 103,
         title: "DevOps Problem 9: Database Migration Script Fails",
-            category: "devops",
-                germanTitle: "DevOps-Problem 9: Datenbank-Migrationsskript schlägt fehl",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "das Migrationsskript", english: "migration script" },
-                                { german: "die Datenbankmigration", english: "database migration" },
-                                { german: "das Schema", english: "database schema" },
-                                { german: "testen", english: "to test" },
-                                { german: "das Rollback", english: "rollback" }
-                            ],
-                                germanText: `Das Deployment einer neuen Anwendungsversion schlägt fehl. Die Anwendung startet nicht. In den Deployment-Logs steht: „Database migration failed: column 'created_at' of relation 'orders' already exists."
+        category: "devops",
+        germanTitle: "DevOps-Problem 9: Datenbank-Migrationsskript schlägt fehl",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "das Migrationsskript", english: "migration script" },
+            { german: "die Datenbankmigration", english: "database migration" },
+            { german: "das Schema", english: "database schema" },
+            { german: "testen", english: "to test" },
+            { german: "das Rollback", english: "rollback" }
+        ],
+        germanText: `Das Deployment einer neuen Anwendungsversion schlägt fehl. Die Anwendung startet nicht. In den Deployment-Logs steht: „Database migration failed: column 'created_at' of relation 'orders' already exists."
 
 Markus untersucht das Problem. Neue Versionen der Anwendung kommen oft mit Datenbankmigrationen – Skripte, die das Datenbankschema anpassen (Spalten hinzufügen, entfernen, umbenennen etc.).
 
 Er schaut ins Migrationsskript:
 
-```sql
+\`\`\`sql
 ALTER TABLE orders ADD COLUMN created_at TIMESTAMP DEFAULT NOW();
-    ```
+    \`\`\`
 
 Das Skript versucht, die Spalte created_at hinzuzufügen. Aber die Spalte gibt es schon! Jemand hat sie manuell in die Staging-Datenbank hinzugefügt und dabei vergessen, dass das Migrationsskript das in der Produktionsdatenbank erledigen würde.
 
@@ -414,9 +414,9 @@ Option 2 – Spalte in Production vorab manuell hinzufügen: Da die Produktionsd
 
 Markus wählt Option 1 – das ist die sauberere Lösung:
 
-```sql
+\`\`\`sql
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT NOW();
-    ```
+    \`\`\`
 
 Er korrigiert das Skript, pusht es und startet das Deployment neu. Das Migrationsskript läuft jetzt erfolgreich, auch wenn die Spalte bereits existiert.
 
@@ -428,22 +428,22 @@ Markus fixed the migration script to use "IF NOT EXISTS": "ALTER TABLE orders AD
 Key lesson: Test migrations against a database that mirrors production state, not a fresh empty database.
 
 Solution: Idempotent migration with IF NOT EXISTS prevents failures on already-migrated tables.`
-},
-{
-    id: 104,
+    },
+    {
+        id: 104,
         title: "DevOps Problem 10: Secrets Found in Git History",
-            category: "devops",
-                germanTitle: "DevOps-Problem 10: Secrets in der Git-History gefunden – Sicherheitsrisiko",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "die Git-History", english: "Git history" },
-                                { german: "der API-Schlüssel", english: "API key" },
-                                { german: "rotieren", english: "to rotate (credentials)" },
-                                { german: "rückschreiben", english: "to rewrite (history)" },
-                                { german: "das gitignore", english: ".gitignore file" }
-                            ],
-                                germanText: `Ein automatischer Sicherheitsscanner hat einen kritischen Fund: In der Git-History des Repositories befindet sich ein AWS-Access-Key in einer Commit-Nachricht von vor 6 Monaten. Jeder mit Zugriff auf das Repository kann diesen Key sehen – auch in alten Commits.
+        category: "devops",
+        germanTitle: "DevOps-Problem 10: Secrets in der Git-History gefunden – Sicherheitsrisiko",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "die Git-History", english: "Git history" },
+            { german: "der API-Schlüssel", english: "API key" },
+            { german: "rotieren", english: "to rotate (credentials)" },
+            { german: "rückschreiben", english: "to rewrite (history)" },
+            { german: "das gitignore", english: ".gitignore file" }
+        ],
+        germanText: `Ein automatischer Sicherheitsscanner hat einen kritischen Fund: In der Git-History des Repositories befindet sich ein AWS-Access-Key in einer Commit-Nachricht von vor 6 Monaten. Jeder mit Zugriff auf das Repository kann diesen Key sehen – auch in alten Commits.
 
 Markus bekommt den Alarm und handelt sofort.
 
@@ -459,7 +459,7 @@ Schritt 3 – Alle Mitarbeiter müssen das Repository neu clonen: Nachdem die Hi
 Schritt 4 – Prävention: Markus installiert einen Pre-Commit-Hook, der prüft, ob neue Commits Secrets enthalten. Er verwendet das Tool „gitleaks" – es scannt Code-Änderungen automatisch auf Muster, die wie API-Keys, Passwörter oder Zertifikate aussehen.
 
 Lösung: AWS-Key sofort rotiert. Git-History mit git-filter-repo bereinigt. Pre-Commit-Hook mit gitleaks verhindert zukünftige Secret-Commits.`,
-                                    englishTranslation: `An automated scanner found an AWS Access Key in a Git commit from 6 months ago — visible to anyone with repo access. Markus responded with immediate action:
+        englishTranslation: `An automated scanner found an AWS Access Key in a Git commit from 6 months ago — visible to anyone with repo access. Markus responded with immediate action:
 
 1. Immediately disabled the old AWS key and created a new one (assume it was already seen).
 2. Removed the key from Git history using "git filter-repo" (rewrites entire commit history).
@@ -467,22 +467,22 @@ Lösung: AWS-Key sofort rotiert. Git-History mit git-filter-repo bereinigt. Pre-
 4. Installed "gitleaks" as a pre-commit hook to automatically scan new commits for secret patterns before they're added to history.
 
 Solution: Compromised key rotated immediately. History cleaned; automated scanning prevents future secret commits.`
-},
-{
-    id: 105,
+    },
+    {
+        id: 105,
         title: "DevOps Problem 11: Dependency Conflict",
-            category: "devops",
-                germanTitle: "DevOps-Problem 11: Abhängigkeitskonflikt – Pakete sind inkompatibel",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "die Abhängigkeit", english: "dependency" },
-                                { german: "inkompatibel", english: "incompatible" },
-                                { german: "die Version", english: "version" },
-                                { german: "sperren", english: "to lock / pin" },
-                                { german: "aktualisieren", english: "to update" }
-                            ],
-                                germanText: `Das Python-Projekt baut nicht mehr. Die CI/CD-Pipeline schlägt beim Schritt „pip install -r requirements.txt" fehl. Der Fehler: „ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts. numpy 1.24.0 requires scipy<1.9.0, but scipy 1.11.0 is installed."
+        category: "devops",
+        germanTitle: "DevOps-Problem 11: Abhängigkeitskonflikt – Pakete sind inkompatibel",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "die Abhängigkeit", english: "dependency" },
+            { german: "inkompatibel", english: "incompatible" },
+            { german: "die Version", english: "version" },
+            { german: "sperren", english: "to lock / pin" },
+            { german: "aktualisieren", english: "to update" }
+        ],
+        germanText: `Das Python-Projekt baut nicht mehr. Die CI/CD-Pipeline schlägt beim Schritt „pip install -r requirements.txt" fehl. Der Fehler: „ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts. numpy 1.24.0 requires scipy<1.9.0, but scipy 1.11.0 is installed."
 
 Frau Kim aus dem Data-Science-Team ruft Markus an.
 
@@ -490,10 +490,10 @@ Markus analysiert das Problem. Das Python-Projekt verwendet numpy 1.24.0 und sci
 
 Er prüft die requirements.txt. Das Problem: Die Versionen der Pakete sind nicht eingesperrt (pinned). Die Datei sieht so aus:
 
-```
+\`\`\`
     numpy >= 1.20.0
     scipy >= 1.9.0
-        ```
+        \`\`\`
 
 Das bedeutet: „Installiere die neueste kompatible Version." Als scipy auf 1.11.0 aktualisiert wurde (weil es die neueste war), entstand der Konflikt.
 
@@ -503,12 +503,12 @@ Erstens findet er die kompatible Version: numpy 1.26.0 ist kompatibel mit scipy 
 
 Zweitens sperrt er die Versionen in requirements.txt:
 
-```
+\`\`\`
     numpy == 1.26.0
     scipy == 1.11.0
     scikit - learn == 1.3.0
     pandas == 2.0.3
-        ```
+        \`\`\`
 
 Das == bedeutet: „Installiere genau diese Version." So entsteht kein unkontrolliertes Versionsupgrade.
 
@@ -524,22 +524,22 @@ Markus found numpy 1.26.0 was compatible with scipy 1.11.0, then pinned all pack
 "Use exact version pinning (==) for reproducible builds — open ranges lead to unexpected upgrades that can break dependencies," Markus explained.
 
 Solution: Exact version pinning in requirements.txt + lock file for reproducible builds.`
-},
-{
-    id: 106,
+    },
+    {
+        id: 106,
         title: "DevOps Problem 12: Staging Differs from Production",
-            category: "devops",
-                germanTitle: "DevOps-Problem 12: Staging unterscheidet sich von Production – Fehler nur in Prod",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "das Staging", english: "staging environment" },
-                                { german: "die Produktion", english: "production environment" },
-                                { german: "die Konfiguration", english: "configuration" },
-                                { german: "unterscheiden", english: "to differ / to distinguish" },
-                                { german: "paritätisch", english: "parity (production parity)" }
-                            ],
-                                germanText: `„Es funktioniert auf Staging, aber nicht in Production." Das DevOps-Team hört diesen Satz zu oft. Heute wieder: Die neue Funktion funktioniert auf Staging einwandfrei, aber in Production gibt es Fehler.
+        category: "devops",
+        germanTitle: "DevOps-Problem 12: Staging unterscheidet sich von Production – Fehler nur in Prod",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "das Staging", english: "staging environment" },
+            { german: "die Produktion", english: "production environment" },
+            { german: "die Konfiguration", english: "configuration" },
+            { german: "unterscheiden", english: "to differ / to distinguish" },
+            { german: "paritätisch", english: "parity (production parity)" }
+        ],
+        germanText: `„Es funktioniert auf Staging, aber nicht in Production." Das DevOps-Team hört diesen Satz zu oft. Heute wieder: Die neue Funktion funktioniert auf Staging einwandfrei, aber in Production gibt es Fehler.
 
 Markus beginnt eine systematische Untersuchung der Unterschiede zwischen Staging und Production.
 
@@ -563,33 +563,33 @@ Dann erstellt er einen grundlegenden Plan für „Production Parity" – Staging
 - Regelmäßige Daten-Snapshot-Imports von Production nach Staging (anonymisiert)
 
 Lösung: Node.js-Versionsunterschied (v18 vs v20) verursachte Produktionsfehler. Production aktualisiert. Production-Parity-Plan erstellt.`,
-                                    englishTranslation: `"It works in staging but not production" happened yet again. Systematic comparison revealed: Node.js v20.11 in staging vs v18.19 in production (different major versions with breaking changes in Buffer handling), different PostgreSQL versions (15 vs 13), and 3 environment variables set in staging but missing in production.
+        englishTranslation: `"It works in staging but not production" happened yet again. Systematic comparison revealed: Node.js v20.11 in staging vs v18.19 in production (different major versions with breaking changes in Buffer handling), different PostgreSQL versions (15 vs 13), and 3 environment variables set in staging but missing in production.
 
 The Node.js version difference caused the current error. Markus updated production to v20 after careful testing, resolving the issue. He then created a "Production Parity" plan: identical software versions, identical configuration via Kubernetes/Helm, and regular anonymized production data snapshots to staging.
 
 Solution: Version mismatch fixed; production parity plan prevents future environment-specific bugs.`
-},
-{
-    id: 107,
+    },
+    {
+        id: 107,
         title: "DevOps Problem 13: Missing Health Check Kills Pods",
-            category: "devops",
-                germanTitle: "DevOps-Problem 13: Fehlender Health Check – Kubernetes beendet Pods fälschlich",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "der Health Check", english: "health check" },
-                                { german: "der Liveness Probe", english: "liveness probe" },
-                                { german: "der Readiness Probe", english: "readiness probe" },
-                                { german: "konfigurieren", english: "to configure" },
-                                { german: "neu starten", english: "to restart" }
-                            ],
-                                germanText: `Es gibt ein seltsames Problem. Die Webanwendung läuft – aber teilweise. Manchmal sind Anfragen schnell. Manchmal dauern sie 30 Sekunden. Und manchmal werden laufende Anfragen plötzlich abgebrochen.
+        category: "devops",
+        germanTitle: "DevOps-Problem 13: Fehlender Health Check – Kubernetes beendet Pods fälschlich",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "der Health Check", english: "health check" },
+            { german: "der Liveness Probe", english: "liveness probe" },
+            { german: "der Readiness Probe", english: "readiness probe" },
+            { german: "konfigurieren", english: "to configure" },
+            { german: "neu starten", english: "to restart" }
+        ],
+        germanText: `Es gibt ein seltsames Problem. Die Webanwendung läuft – aber teilweise. Manchmal sind Anfragen schnell. Manchmal dauern sie 30 Sekunden. Und manchmal werden laufende Anfragen plötzlich abgebrochen.
 
 Markus schaut auf die Kubernetes-Logs. Er sieht: Pods werden regelmäßig beendet und neu gestartet – ohne dafür einen erkennbaren Grund. Der Neustart passiert alle 20-30 Minuten.
 
 Er prüft die Kubernetes Deployment-Konfiguration. Er sieht: Es gibt einen Liveness Probe konfiguriert:
 
-```yaml
+\`\`\`yaml
     livenessProbe:
     httpGet:
     path: /api/health
@@ -597,15 +597,15 @@ Er prüft die Kubernetes Deployment-Konfiguration. Er sieht: Es gibt einen Liven
     initialDelaySeconds: 30
     periodSeconds: 10
     failureThreshold: 1
-        ```
+        \`\`\`
 
-Das Problem liegt beim `failureThreshold: 1`. Das bedeutet: Wenn ein einziger Health-Check-Request fehlschlägt, beendet Kubernetes den Pod sofort und startet ihn neu.
+Das Problem liegt beim \`failureThreshold: 1\`. Das bedeutet: Wenn ein einziger Health-Check-Request fehlschlägt, beendet Kubernetes den Pod sofort und startet ihn neu.
 
 Der /api/health Endpoint macht eine Datenbankverbindung. Manchmal (wenn die App beschäftigt ist) antwortet die Datenbank kurz verzögert und der Health Check schlägt fehl – nur kurz, nicht weil die App wirklich down ist.
 
 Markus konfiguriert die Probes korrekt:
 
-```yaml
+\`\`\`yaml
     livenessProbe:
     httpGet:
     path: /health/live
@@ -621,7 +621,7 @@ Markus konfiguriert die Probes korrekt:
     initialDelaySeconds: 10
     periodSeconds: 5
     failureThreshold: 2
-        ```
+        \`\`\`
 
 Der Liveness Probe prüft jetzt /health/live (nur ob der Prozess läuft) und braucht 3 Fehlschläge. Der Readiness Probe prüft /health/ready (inkl. DB) und entfernt den Pod nur aus dem Load Balancer, wenn er nicht bereit ist.
 
@@ -631,22 +631,22 @@ Lösung: failureThreshold zu niedrig. Neue Health-Check-Konfiguration trennt Liv
 Markus fixed the configuration: failureThreshold increased to 3 (three consecutive failures needed), separate /health/live endpoint (just checks if process runs, no DB dependency) for liveness, and /health/ready with DB check for readiness probe (only removes from load balancer, doesn't kill the pod).
 
 Solution: Overly sensitive health check causing unnecessary restarts. Proper liveness/readiness probe separation with reasonable thresholds.`
-},
-{
-    id: 108,
+    },
+    {
+        id: 108,
         title: "DevOps Problem 14: Logging Not Configured",
-            category: "devops",
-                germanTitle: "DevOps-Problem 14: Logging nicht konfiguriert – Probleme nicht nachvollziehbar",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "das Logging", english: "logging" },
-                                { german: "das Logniveau", english: "log level" },
-                                { german: "strukturiert", english: "structured" },
-                                { german: "nachvollziehen", english: "to trace / understand" },
-                                { german: "zentralisieren", english: "to centralize" }
-                            ],
-                                germanText: `Benutzer berichten, dass bestimmte Transaktionen manchmal fehlschlagen. Aber das Team kann das Problem nicht reproduzieren oder debuggen – es gibt keine aussagekräftigen Logs.
+        category: "devops",
+        germanTitle: "DevOps-Problem 14: Logging nicht konfiguriert – Probleme nicht nachvollziehbar",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "das Logging", english: "logging" },
+            { german: "das Logniveau", english: "log level" },
+            { german: "strukturiert", english: "structured" },
+            { german: "nachvollziehen", english: "to trace / understand" },
+            { german: "zentralisieren", english: "to centralize" }
+        ],
+        germanText: `Benutzer berichten, dass bestimmte Transaktionen manchmal fehlschlagen. Aber das Team kann das Problem nicht reproduzieren oder debuggen – es gibt keine aussagekräftigen Logs.
 
 Markus schaut sich die Anwendungs-Logs an. Er sieht: Die Logs bestehen nur aus generischen Meldungen wie „Request received" und „Response sent." Keine Details. Kein Benutzer-ID. Kein Zeitstempel. Keine Fehlerbeschreibung. Wenn ein Fehler passiert, steht nur: „Error occurred."
 
@@ -661,7 +661,7 @@ Level-Konzept:
 - ERROR: Fehler, die behoben werden müssen
 
 Strukturiertes Logging: Logs als JSON-Format mit einheitlichen Feldern:
-```json
+\`\`\`json
     {
         "timestamp": "2026-03-03T10:23:45Z",
             "level": "ERROR",
@@ -671,7 +671,7 @@ Strukturiertes Logging: Logs als JSON-Format mit einheitlichen Feldern:
                             "error": "Stripe API timeout after 5000ms",
                                 "duration": 5001
     }
-    ```
+    \`\`\`
 
 Zentrales Log-Management: Markus konfiguriert alle Logs zu einem zentralen System (Elasticsearch + Kibana). So kann man alle Logs durchsuchen und filtern.
 
@@ -685,22 +685,22 @@ Markus implemented a proper logging strategy: defined log levels (DEBUG/INFO/WAR
 After implementation, the original transaction failure was immediately identified: Stripe API timeouts under specific conditions.
 
 Solution: Structured JSON logging with log levels and centralized log management enabled debugging within minutes.`
-},
-{
-    id: 109,
+    },
+    {
+        id: 109,
         title: "DevOps Problem 15: Docker Registry Authentication Failed",
-            category: "devops",
-                germanTitle: "DevOps-Problem 15: Docker-Registry Authentifizierung schlägt fehl",
-                    difficulty: "B1",
-                        readTime: "6 min",
-                            vocabulary: [
-                                { german: "die Docker-Registry", english: "Docker registry" },
-                                { german: "die Authentifizierung", english: "authentication" },
-                                { german: "das Token", english: "token" },
-                                { german: "erneuern", english: "to renew" },
-                                { german: "automatisch", english: "automatic / automatically" }
-                            ],
-                                germanText: `Das CI/CD-System kann keine Docker-Images mehr aus der privaten Container-Registry herunterladen. Die Pipeline schlägt fehl bei: „docker pull company-registry.azurecr.io/webapp:latest". Fehler: „Error response from daemon: Head ...: unauthorized: authentication required."
+        category: "devops",
+        germanTitle: "DevOps-Problem 15: Docker-Registry Authentifizierung schlägt fehl",
+        difficulty: "B1",
+        readTime: "6 min",
+        vocabulary: [
+            { german: "die Docker-Registry", english: "Docker registry" },
+            { german: "die Authentifizierung", english: "authentication" },
+            { german: "das Token", english: "token" },
+            { german: "erneuern", english: "to renew" },
+            { german: "automatisch", english: "automatic / automatically" }
+        ],
+        germanText: `Das CI/CD-System kann keine Docker-Images mehr aus der privaten Container-Registry herunterladen. Die Pipeline schlägt fehl bei: „docker pull company-registry.azurecr.io/webapp:latest". Fehler: „Error response from daemon: Head ...: unauthorized: authentication required."
 
 Das bedeutet: Das System hat keine Anmeldedaten für die Registry.
 
@@ -728,10 +728,10 @@ Das Secret ist jetzt aktuell. Markus startet den fehlgeschlagenen Pipeline-Job n
 Als langfristige Lösung konfiguriert Markus die automatische Token-Rotation: Ein CronJob im Kubernetes-Cluster erneuert das Registry-Token automatisch alle 30 Tage.
 
 Lösung: Registry-Authentifizierungstoken abgelaufen. Neues Token erstellt und Kubernetes Secret aktualisiert. Automatische monatliche Token-Rotation konfiguriert.`,
-                                    englishTranslation: `CI/CD pipeline failed to pull Docker images: "unauthorized: authentication required." The Kubernetes imagePullSecret containing Azure Container Registry authentication tokens had an expired token (3 days past expiry).
+        englishTranslation: `CI/CD pipeline failed to pull Docker images: "unauthorized: authentication required." The Kubernetes imagePullSecret containing Azure Container Registry authentication tokens had an expired token (3 days past expiry).
 
 Markus created a fresh token via Azure portal and updated the Kubernetes secret with a "kubectl apply" command. The pipeline immediately succeeded. He then configured a Kubernetes CronJob for automatic token rotation every 30 days — eliminating future token expiry issues.
 
 Solution: Expired registry authentication token. New token applied; automatic 30-day rotation prevents recurrence.`
-}
+    }
 ];

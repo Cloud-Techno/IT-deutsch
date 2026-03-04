@@ -449,14 +449,14 @@ Markus prüft die Kubernetes-Deployment-Datei (YAML). Er vergleicht die alte Ver
 
 Markus fügt die fehlende Umgebungsvariable in die Deployment-Konfiguration ein:
 
-```yaml
+\`\`\`yaml
 env:
             - name: DATABASE_URL
     valueFrom:
             secretKeyRef:
         name: database - secrets
         key: url
-            ```
+            \`\`\`
 
 Er liest den Wert sicher aus einem Kubernetes Secret (nicht im Plaintext). Dann aktualisiert er das Deployment: „kubectl apply -f deployment.yaml"
 
